@@ -1,0 +1,21 @@
+/* Cena 2, "Em pleno 2027…". Posição e tamanho de cada peça vêm de js/pleno.js. */
+.tinta{position:absolute;inset:0;z-index:1;visibility:hidden;--luz:color-mix(in oklab,var(--f0),#fff 22%);background:radial-gradient(46% 62% at 0% 100%,#1407108c,#0000),radial-gradient(58% 17% at 50% 95%,var(--luz) 0%,#0000 100%),linear-gradient(#0000 78%,#0003 78.2%,#0000 92%),radial-gradient(78% 86% at 50% 58%,var(--f0) 0%,var(--f1) 54%,var(--f2) 100%)}
+[data-modo=empe] .tinta{background:linear-gradient(#0000 68%,#0003 68.2%,#0000 80%),radial-gradient(110% 62% at 50% 48%,var(--f0) 0%,var(--f1) 54%,var(--f2) 100%)}
+.ano{position:absolute;inset:0;z-index:2;visibility:hidden;pointer-events:none;color:var(--raio);font-family:var(--titulo);font-weight:900;font-kerning:none;line-height:.84;white-space:nowrap}
+.ano span{position:absolute;left:0;top:0;transform-origin:0 50%;will-change:transform}
+.ano span:first-child{color:#fff}
+.fecho{position:absolute;z-index:6;left:var(--lado)}
+.serve-para{font-size:clamp(16px,1.35vw,24px);line-height:1.4;text-wrap:pretty}
+.fecho{top:15svh;visibility:hidden;pointer-events:none}
+.frase{font:900 60px/.96 var(--titulo);text-transform:uppercase;font-kerning:none;white-space:nowrap}
+.frase>span{display:block;width:max-content;transform-origin:30% 60%;will-change:transform}
+.frase>span:first-child{margin-bottom:.12em;color:var(--raio)}.frase b{visibility:hidden;font-weight:900}.frase i{font-style:normal}
+.frase>span:last-child{color:var(--raio)}
+[data-modo=empe] .frase>span:last-child{line-height:.86;padding-top:.06em}[data-modo=empe] .frase>span:last-child span{display:block}
+.serve-para{margin-top:clamp(14px,3.4svh,36px);max-width:36ch;font-size:clamp(17px,1.65vw,30px)}.serve-para b{display:block;font-weight:800}
+[data-modo=empe] .fecho{top:0;bottom:0;right:var(--lado);padding-top:max(11.5svh,76px)}
+[data-modo=empe] .serve-para{position:absolute;left:0;top:var(--meio,64%);translate:0 -50%;width:46%;margin:0;font-size:clamp(16px,2.6vw,23px);line-height:1.42}
+@media (max-height:710px){[data-modo=empe] .serve-para{font-size:15px;line-height:1.32}}
+@media (max-height:500px) and (min-aspect-ratio:1/1){.aviso.fita{left:var(--lado);transform:none;bottom:5px;padding:4px 10px}.serve-para{font-size:14px;line-height:1.3}.fecho{top:18.5svh}.serve-para{margin-top:7px;max-width:62vw}.serve-para b{display:inline}}
+@media (max-width:379px){[data-modo=empe] .aviso.fita{left:12px;transform:none;text-align:left}}
+@media (max-width:340px){[data-modo=empe] .aviso.fita{white-space:normal;line-height:1.25;right:62px;bottom:6px}}

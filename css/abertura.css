@@ -1,0 +1,78 @@
+/* A abertura. Ordem das camadas: cor, marca, longe, nome, meio, garrafa, perto, legenda. */
+/* Abertura até o pouso: 1,6 tela; depois sete passos de 0,7 e os repousos. As contas estão em js/main.js, medir. Com menos movimento não há passagem: cada passo tem meia tela. */
+.filme{position:relative;height:782svh}
+@media (prefers-reduced-motion:reduce){.filme{height:500svh}}
+.palco{display:flow-root;position:sticky;top:0;height:100svh;min-height:320px;overflow:hidden;overflow:clip;background:#2a0621;touch-action:pan-y}
+.cor{position:absolute;inset:0}
+.fundo-marca{position:absolute;z-index:1;left:50%;top:50%;width:min(104svh,150vw);transform:translate(-50%,-50%);opacity:.13;color:#fff;mix-blend-mode:soft-light}
+.fundo-marca .olhos{fill:#000}.fundo-marca .contorno{stroke:#000;stroke-width:14;paint-order:stroke}
+.soltos{position:absolute;inset:0;pointer-events:none}
+.soltos-longe{z-index:1}.soltos-meio{z-index:3}.soltos-perto{z-index:5}
+.solto{position:absolute;left:0;top:0;height:auto;object-fit:contain;will-change:transform,opacity;user-select:none}
+.solto[hidden]{display:none}
+.nome{position:absolute;inset:0;z-index:2;font-family:var(--titulo);font-weight:900;line-height:1;--abre:0}
+.linha{position:absolute;top:var(--linha,47.5%);overflow:clip;padding:.24em 0 .3em;margin-top:-.03em;white-space:nowrap;will-change:transform}
+.linha span{display:block;will-change:transform}
+.linha:first-child{transform:translate(calc(var(--abre)*-62vw),-50%)}
+.linha:last-child{transform:translate(calc(var(--abre)*62vw),-50%)}
+[data-modo=empe] .linha{left:50%;padding:.2em .04em .26em}
+[data-modo=empe] .linha:first-child{top:var(--primeira,16.4%);transform:translate(-50%,-50%) translateY(calc(var(--abre)*-34svh))}
+[data-modo=empe] .linha:last-child{top:var(--segunda,65%);transform:translate(-50%,-50%) translateY(calc(var(--abre)*56svh))}
+#garrafa{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none}
+.garrafa-reserva{display:none;position:absolute;z-index:4;left:0;top:0;height:100svh;width:auto;max-width:none}
+.sem-site .escolha,.sem-site .filtro{display:none}
+.respingo{position:absolute;z-index:4;left:0;top:0;width:min(74svh,96vw);height:auto;visibility:hidden;transform-origin:50% 100%;mix-blend-mode:screen;pointer-events:none}
+.sem-3d #garrafa{display:none}.sem-3d .garrafa-reserva{display:block}
+.sombra{position:absolute;z-index:3;left:0;top:0;width:min(46svh,60vw);height:9svh;background:radial-gradient(closest-side,#000c,#0006 45%,#0000);pointer-events:none}
+.info,.escolha{position:absolute;z-index:6;bottom:max(6.2svh,52px);--some:0;--sobe:0;opacity:calc(1 - var(--some) - var(--sobe));transform:translateY(calc(var(--some)*-34px + var(--sobe)*44px))}
+.info{left:var(--lado);width:min(360px,29vw)}
+.info,.info-texto{display:grid;gap:12px;justify-items:start}
+.info{grid-template-rows:auto 1fr}.info-texto{grid-template-rows:auto 1fr auto}
+/* o filtro: as abas em cima do nome e do preço */
+.filtro{display:flex;margin:0 0 2px -4px}
+.filtro button{position:relative;isolation:isolate;min-height:44px;padding:0 15px;font-weight:700;font-size:15px;white-space:nowrap}
+.filtro button::before{content:'';position:absolute;inset:4px 2px;z-index:-1;background:#0b060b8c;transform:skewX(-14deg);transition:background-color .2s}
+.filtro [aria-checked=true]{color:#140710}.filtro [aria-checked=true]::before{background:#fff}
+@media (hover:hover){.filtro [aria-checked=false]:hover::before{background:#0b060b}}
+.info h2{font:900 clamp(21px,1.75vw,30px)/1.02 var(--titulo);font-stretch:96%;text-wrap:balance}
+.info h2 i{font:800 1.12em/1 var(--texto)}
+.info p{font-size:clamp(16px,1.15vw,19px);line-height:1.4;text-wrap:pretty}
+.dose{display:block;margin-top:4px;font-weight:700}
+.info .botao{margin:6px 0 0 -2px}
+.escolha{right:var(--lado);display:flex;align-items:center;gap:6px}
+.sabores{position:relative;display:flex;max-width:min(46vw,640px);overflow-x:auto;scrollbar-width:none;touch-action:pan-x;overscroll-behavior-x:contain}
+.sabores::-webkit-scrollbar{display:none}
+.corre .sabores{-webkit-mask:linear-gradient(90deg,#0000,#000 26px calc(100% - 26px),#0000);mask:linear-gradient(90deg,#0000,#000 26px calc(100% - 26px),#0000)}
+.sabores button{flex:none}.sabores button[hidden]{display:none}
+.sabores button:focus-visible{outline-offset:-4px}
+.sabores button{display:grid;place-items:center;width:38px;height:48px}
+.sabores i{width:24px;height:24px;border-radius:50%;background:var(--cor);box-shadow:0 0 0 2px #ffffffb3;transition:transform .3s cubic-bezier(.2,1.4,.4,1),box-shadow .2s}
+.sabores [aria-checked=true] i{transform:scale(1.32);box-shadow:0 0 0 3px #fff,0 0 0 6px #0b060b80}
+.seta{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#0b060b99;transition:background-color .2s,transform .2s}
+.seta:active{transform:scale(.92)}
+@media (hover:hover){.seta:hover{background:#0b060b}.sabores button:hover i{transform:scale(1.2)}}
+.aviso{position:absolute;z-index:6;left:0;right:0;bottom:14px;padding:0 var(--lado);text-align:center;font-size:13px;color:#ffffffd9;--some:0;opacity:calc(1 - var(--some))}
+.aviso.fita{left:50%;right:auto;transform:translateX(-50%);bottom:9px;padding:5px 12px;background:#140710a8;color:#fff;white-space:nowrap}
+.regua{position:absolute;visibility:hidden;white-space:nowrap;font-family:var(--titulo);font-weight:900;left:0;top:0;pointer-events:none;font-size:1000px}
+.regua b{position:absolute;font-weight:900}
+[data-modo=empe] .info{left:0;right:0;width:auto;padding:0 var(--lado);bottom:calc(88px + env(safe-area-inset-bottom));justify-items:center;text-align:center;gap:6px}
+[data-modo=empe] .info-texto{justify-items:center;gap:6px}
+[data-modo=empe] .filtro{margin:0 0 -2px}
+[data-modo=empe] .sabores{max-width:min(62vw,460px)}
+[data-modo=empe] .info h2{font-size:clamp(16px,4.5vw,24px);font-stretch:88%}
+[data-modo=empe] .info p{font-size:16px;line-height:1.35;max-width:34ch}
+[data-modo=empe] .dose{margin:0}
+[data-modo=empe] .info .botao{margin:3px 0 0;min-height:52px}
+[data-modo=empe] .escolha{left:0;right:0;bottom:calc(34px + env(safe-area-inset-bottom));justify-content:center;gap:0}
+[data-modo=empe] .seta{width:46px;height:46px}
+[data-modo=empe] .sabores button{width:clamp(32px,9.6vw,44px);height:46px}
+[data-modo=empe] .sabores i{width:21px;height:21px}
+[data-modo=empe] .aviso{bottom:calc(10px + env(safe-area-inset-bottom));font-size:12px;letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* celular de altura média: a frase cabe em uma linha */
+@media (max-height:800px) and (min-height:711px){[data-modo=empe] .info{bottom:calc(82px + env(safe-area-inset-bottom));gap:5px}[data-modo=empe] .info p{font-size:min(15px,4.05vw);line-height:1.3;max-width:none}[data-modo=empe] .info .dose{display:block}[data-modo=empe] .info .botao{min-height:50px}}
+/* celular baixo: a legenda aperta para a segunda palavra não encostar nela */
+@media (max-height:710px){[data-modo=empe] .info [data-frase]{display:none}[data-modo=empe] .info{bottom:calc(82px + env(safe-area-inset-bottom));gap:5px}[data-modo=empe] .info p{font-size:15px;line-height:1.3}[data-modo=empe] .info .botao{min-height:48px;margin-top:3px}}
+/* celular deitado: fica o nome, o teor e o botão */
+@media (max-height:500px) and (min-aspect-ratio:1/1){.info,.escolha{bottom:32px}.info,.info-texto{gap:4px;width:auto}.filtro{position:absolute;left:160px;bottom:calc(100svh - 92px);margin:0}.filtro button{min-height:40px;padding:0 7px;font-size:12px}.info h2{font-size:16px;max-width:31vw}.info p{font-size:14px}.info [data-frase]{display:none}.dose{margin:0}.info .botao{min-height:44px;margin-top:2px;padding:0 24px;font-size:16px}.aviso{bottom:7px;font-size:12px}.linha{top:44%}.seta{width:44px;height:44px}}
+@media (max-width:340px){.info .botao{padding:0 22px;font-size:16px}[data-modo=empe] .info h2{font-size:14.5px}}
+@media (max-width:760px) and (max-height:500px) and (min-aspect-ratio:1/1){.sabores button{width:32px}.sabores i{width:20px;height:20px}.escolha{gap:0}}
